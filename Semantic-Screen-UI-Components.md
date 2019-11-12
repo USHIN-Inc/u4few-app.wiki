@@ -15,18 +15,22 @@ Points are draggable and can be moved between Regions.
 ## EditablePoint ``(E)``
 
 ```
-+------------+
-| content    |
-| content  ✓ |
-| content  X |
-+------------+
++---------+
+| content |
+| content |
+| content |
++++++++++++
+|     ✓XT | 
++---------+
 ```
 
-A EditablePoint is a component that displays the entirely of the content in an editable multiline field. The field should contain two clickable buttons:
+A EditablePoint is a component that displays the entirely of the content in an editable multiline field. The component has a small toolbar at the bottom with the following buttons:
 
-accept: a green checkmark on the mid right of the component, which accepts the content, displays a Point with the content, and removes the current EditablePoint from the Region. (At a later date, this button will act as a "next" button, presenting the user with additional options.) 
+accept: a green checkmark, which indicates that the user is submitting the content to the interface. When submitted, a Point with the content is displayed in place of the EditablePoint component. (At a later date, this button will act as a "next" button, presenting the user with additional options.) 
 
-cancel: a red "X" on the lower right of the component, which removes the current EditablePoint from the Region.
+cancel: a red "X", which indicates that the user is cancelling submission. When cancelled, the EditablePoint is removed from the region and no data is updated.
+
+delete: a trashcan icon (shown as "T" here), which indicates that the user is deleting the point. This icon should only appear in the case where previous content has been submitted. When deleted, the EditablePoint is removed, and the related content is removed from the application state.
 
 Points are draggable and can be moved between Regions.
 
