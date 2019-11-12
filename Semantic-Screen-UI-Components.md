@@ -32,8 +32,6 @@ cancel: a red "X", which indicates that the user is cancelling submission. When 
 
 delete: a trashcan icon (shown as "T" here), which indicates that the user is deleting the point. This icon should only appear in the case where previous content has been submitted. When deleted, the EditablePoint is removed, and the related content is removed from the application state.
 
-Points are draggable and can be moved between Regions.
-
 ## Region ``(R)``
 
 ```
