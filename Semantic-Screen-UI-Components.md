@@ -24,7 +24,7 @@ Points are draggable and can be moved between Regions.
 
 A EditablePoint is a component that displays the entirely of the content in an editable multiline field. The field should contain two clickable buttons:
 
-accept: a green checkmark on the mid right of the component, which accepts the content, displays a Point with the content, and removes the current EditablePoint from the Region.
+accept: a green checkmark on the mid right of the component, which accepts the content, displays a Point with the content, and removes the current EditablePoint from the Region. (At a later date, this button will act as a "next" button, presenting the user with additional options.) 
 
 cancel: a red "X" on the lower right of the component, which removes the current EditablePoint from the Region.
 
