@@ -10,9 +10,11 @@
 
 A Point is a component that displays a 3-word excerpt of multiline text/plain content.
 
-Points are draggable and can be moved between Regions.
+Points are draggable and can be moved between EditableRegions in an EditableRim, as well as between an EditableRegion and a FocusRegion (with limitation).
 
-## EditablePoint ``(E)``
+Tapping on a Point in an EditableRegion turns the Point into an EditablePoint where content can be edited.
+
+## EditablePoint ``(EP)``
 
 ```
 +---------+
@@ -26,7 +28,7 @@ Points are draggable and can be moved between Regions.
 
 A EditablePoint is a component that displays the entirely of the content in an editable multiline field. The component has a small toolbar at the bottom with the following buttons:
 
-accept: a green checkmark, which indicates that the user is submitting the content to the interface. When submitted, a Point with the content is displayed in place of the EditablePoint component. (At a later date, this button will act as a "next" button, presenting the user with additional options.) 
+accept: a green checkmark, which indicates that the user is submitting the content to the interface. When submitted, a Point with the content is displayed in place of the EditablePoint component and related content is added to the application state. (At a later date, this button will act as a "next" button, presenting the user with additional options.) 
 
 cancel: a red "X", which indicates that the user is cancelling submission. When cancelled, the EditablePoint is removed from the region and no data is updated.
 
@@ -43,9 +45,22 @@ delete: a trashcan icon (shown as "T" here), which indicates that the user is de
 +-----+
 ```
 
-A Region is a component that contains any number of Points. Regions act as dropzones for Points.
+A Region is a component that contains any number of Points.
 
-## FocusRegion ``(F)``
+## EditableRegion ``(ER)``
+
+```
++-----+
+|     |
+| P P |
+|  P  |
+|     |
++-----+
+```
+
+A EditableRegion is similar to a Region component except that EditableRegions act as dropzones for Points.
+
+## FocusRegion ``(FR)``
 
 ```
 +---+
@@ -55,12 +70,14 @@ A Region is a component that contains any number of Points. Regions act as dropz
 +---+
 ```
 
-A FocusRegion is a similar to a Region component except that it contains no more than one Point.
+A FocusRegion is a similar to a EditableRegion component except that it contains no more than one Point.
 
 ## Rim ``(M)``
 
 ```
-+-----------+
+       +----+
+       |name|
++------+----+
 | R | R | R |
 |---+---+---|
 | R | M | R |
@@ -69,32 +86,66 @@ A FocusRegion is a similar to a Region component except that it contains no more
 +-----------+
 ```
 ```
-+-----------+
-| R | R | R |
-|---+---+---|
-| R | F | R |
-|---+---+---|
-| R | R | R |
-+-----------+
+       +----+
+       |name|
++--------+---+
+| R | R  | R |
+|---+----+---|
+| R | EM | R |
+|---+----+---|
+| R | R  | R |
++------------+
+```
+```
+       +----+
+       |name|
++--------+---+
+| R | R  | R |
+|---+----+---|
+| R | FR | R |
+|---+----+---|
+| R | R  | R |
++------------+
 ```
 
-A Rim is a component that contains eight surrounding regions. The center of a Rim may be another Rim or a FocusRegion, so Rim components can be nested ala:
+A Rim is a component that contains a banner, indicating the Rim owner's name, and eight surrounding Regions. The center of a Rim may be another Rim, an EditableRim, or a FocusRegion, so Rim components can be nested ala:
 
 ```
 +---------
 |     <------- Rim
 | +-----  |
-| |   <------- Rim
+| |   <------- EditableRim
 | | +-+ | |
-| | | <------- FocusRegion or Rim
+| | | <------- FocusRegion
 | | +-+ | |
 | |     | |
 | +-----+ |
 |         |
 +---------+
 ```
+## Rim ``(EM)``
 
-Rims may be displayed in two states:
+```
+          +----+
+          |name|
++---------+----+
+| ER | ER | ER |
+|----+----+----|
+| ER | M  | ER |
+|----+----+----|
+| ER | ER | ER |
++--------------+
+```
+```
+          +----+
+          |name|
++---------+----+
+| ER | ER | ER |
+|----+----+----|
+| ER | FR | ER |
+|----+----+----|
+| ER | ER | ER |
++--------------+
+```
 
-:editable: Points may be changed to :editable: state and may be dragged between Regions of the same Rim
-:readonly: Points may not be dragged between Regions or be made :editable: (but can still be :minimized:)
+An EditableRim is similar to a Rim component except that it consists of EditableRegions, and there can only be one EditableRim per Semantic Screen.
