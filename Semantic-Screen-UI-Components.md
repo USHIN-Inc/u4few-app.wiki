@@ -90,9 +90,9 @@ A FocusRegion is a similar to a EditableRegion component except that it contains
 +-----------+
 ```
 ```
-       +----+
-       |name|
-+--------+---+
+        +----+
+        |name|
++-------+----+
 | R | R  | R |
 |---+----+---|
 | R | EM | R |
@@ -101,9 +101,9 @@ A FocusRegion is a similar to a EditableRegion component except that it contains
 +------------+
 ```
 ```
-       +----+
-       |name|
-+--------+---+
+        +----+
+        |name|
++-------+----+
 | R | R  | R |
 |---+----+---|
 | R | FR | R |
@@ -112,7 +112,7 @@ A FocusRegion is a similar to a EditableRegion component except that it contains
 +------------+
 ```
 
-A Rim is a component that contains a banner, indicating the Rim owner's name, and eight surrounding Regions. The center of a Rim may be another Rim, an EditableRim, or a FocusRegion, so Rim components can be nested ala:
+A Rim is a component that contains a banner, indicating the Rim owner's name, and eight surrounding Regions. The center of a Rim may be another Rim, an EditableRim, or a FocusRegion, so Rim components can be nested, a la:
 
 ```
 +---------
