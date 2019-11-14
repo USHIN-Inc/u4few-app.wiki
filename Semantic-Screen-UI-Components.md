@@ -58,7 +58,9 @@ A Region is a component that contains any number of Points.
 +-----+
 ```
 
-A EditableRegion is similar to a Region component except that EditableRegions act as dropzones for Points.
+An EditableRegion is similar to a Region component except that EditableRegions act as dropzones for Points.
+
+Tapping once in an EditableRegion creates a EditablePoint in the EditableRegion, ready to accept new content.
 
 ## FocusRegion ``(FR)``
 
