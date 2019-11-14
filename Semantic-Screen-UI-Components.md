@@ -12,7 +12,7 @@ A Point is a component that displays a 3-word excerpt of multiline text/plain co
 
 Points are draggable and can be moved between EditableRegions in an EditableRim, as well as between an EditableRegion and a FocusRegion (with limitation).
 
-Tapping on a Point in an EditableRegion turns the Point into an EditablePoint where content can be edited.
+Tapping once on a Point in an EditableRegion turns the Point into an EditablePoint where content can be edited.
 
 ## EditablePoint ``(EP)``
 
@@ -33,6 +33,8 @@ accept: a green checkmark, which indicates that the user is submitting the conte
 cancel: a red "X", which indicates that the user is cancelling submission. When cancelled, the EditablePoint is removed from the region and no data is updated.
 
 delete: a trashcan icon (shown as "T" here), which indicates that the user is deleting the point. This icon should only appear in the case where previous content has been submitted. When deleted, the EditablePoint is removed, and the related content is removed from the application state.
+
+Tapping once in any part of the UI should cause the component to behave as if the "accept" button was tapped.
 
 ## Region ``(R)``
 
@@ -60,7 +62,7 @@ A Region is a component that contains any number of Points.
 
 An EditableRegion is similar to a Region component except that EditableRegions act as dropzones for Points.
 
-Tapping once in an EditableRegion creates a EditablePoint in the EditableRegion, ready to accept new content.
+Tapping once in an EditableRegion creates an EditablePoint in that region, ready to accept new content.
 
 ## FocusRegion ``(FR)``
 
@@ -125,7 +127,7 @@ A Rim is a component that contains a banner, indicating the Rim owner's name, an
 |         |
 +---------+
 ```
-## Rim ``(EM)``
+## EditableRim ``(EM)``
 
 ```
           +----+
@@ -150,4 +152,4 @@ A Rim is a component that contains a banner, indicating the Rim owner's name, an
 +--------------+
 ```
 
-An EditableRim is similar to a Rim component except that it consists of EditableRegions, and there can only be one EditableRim per Semantic Screen.
+An EditableRim is similar to a Rim component except that it consists of EditableRegions instead of Regions, and there can only be one EditableRim per Semantic Screen.
